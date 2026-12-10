@@ -465,3 +465,11 @@ tasks.register("verifyLaunchAllowlist") {
 tasks.matching { it.name == "preBuild" }.configureEach {
     dependsOn("verifyLaunchAllowlist")
 }
+
+// The FOSS (fdroid) builds ship without Google services, and the plugin's
+// task fails outright because google-services.json only has entries for the
+// upstream package names, not this fork's applicationId. Firebase is only
+// wired up in the full flavor, so the task is skipped entirely here.
+tasks.matching { it.name.contains("GoogleServices") }.configureEach {
+    enabled = false
+}
