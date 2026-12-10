@@ -59,7 +59,7 @@
     <string name="binaural_head_header">头部</string>
     <string name="binaural_height">高度</string>
     <string name="binaural_height_summary">声音在头顶上方分布的多少。高度是最难模拟的方向，效果会较轻微。</string>
-    <string name="binaural_info">仅限耳机。把音乐放到你周围而不是头颅中间：主体声音在前方，录音中的房间声铺开到两侧、身后和略上方。它通过两个声道的相似度推断哪些是房间声，因此普通立体声录音都能处理。扬声器无法做到，外放时会自动关闭。开启时请关闭串音补偿和耳机环绕。如果手机自带空间音频，两者只留其一，否则效果会叠加。增加约 22 毫秒延迟，听音乐看视频都没问题。</string>
+    <string name="binaural_info">仅限耳机。让音乐听起来在你周围，而不是集中在脑袋中间：主体声音在前方，录音中的房间声铺开到两侧、身后和略上方。它通过两个声道的相似度推断哪些是房间声，因此普通立体声录音都能处理。扬声器无法做到，外放时会自动关闭。开启时请关闭串音补偿和耳机环绕。如果手机自带空间音频，两者只留其一，否则效果会叠加。增加约 22 毫秒延迟，听音乐看视频都没问题。</string>
     <string name="binaural_more_sets">想换个人头模型？</string>
     <string name="binaural_more_sets_summary">sofacoustics.org 上列有免费的 SOFA 测量集，用你自己耳朵测量的效果最好。每个测量集有各自的许可，分享前请先查看。带房间混响的测量集会被截到前几毫秒，想加房间感请改用「房间」滑块。</string>
     <string name="binaural_room">房间</string>
@@ -172,7 +172,7 @@
     <string name="diffsurround_info">将一只耳朵的声音延迟几毫秒（哈斯效应），大脑会把这一微小时间差解读为宽度与空间感，与 ViPER 的差分环绕一致。仅限耳机：在音箱上延迟声道会产生梳状滤波和模糊声像。一侧保持 0，另一侧略微提升。</string>
     <string name="dyneq_enable">动态均衡</string>
     <string name="dyneq_freq_summary">该频段监听并作用的位置。</string>
-    <string name="dyneq_info">只在音乐需要时才动作的频段。静态衰减始终存在，压制某个只在四个音符上出现的轰声会牺牲其他所有内容的厚度。这里每个频段只盯住自己那段频谱，仅当超出阈值时才动作。预设已调好，用于压制低频轰声、刺耳感和齿音。</string>
+    <string name="dyneq_info">动态均衡器的频段，只在音乐需要时才动作。静态衰减始终存在，压制某个只在四个音符上出现的轰声会牺牲其他所有内容的厚度。这里每个频段只盯住自己那段频谱，仅当超出阈值时才动作。预设已调好，用于压制低频轰声、刺耳感和齿音。</string>
     <string name="dyneq_mix">混合</string>
     <string name="dyneq_mix_summary">校正后信号混回的比例。0%% 时完全不变。</string>
     <string name="dyneq_ms_mode">作用对象</string>
@@ -678,7 +678,7 @@
     <string name="outdated_engine_card">需要本版本应用配套的 root 模块。重新刷入后才能使用此卡片。</string>
     <string name="outdated_engine_root_toast">root 模块比应用旧。请刷入新模块以使用频谱整形器和双耳声上混。</string>
     <string name="output_header">处理后音频输出</string>
-    <string name="output_info">最终音量级。后置增益整体放大或缩小，限制器决定声音过响失真时的处理方式。软饱和模式可在保持顺滑的同时推得更响。</string>
+    <string name="output_info">整条效果链的最后一级，管整体音量大小。后置增益把声音整体调大调小，声音响到快要失真时怎么处理，由限制器决定。软饱和模式可以把音量推得更响，同时保持顺滑。</string>
     <string name="output_legacy_unknown_type">以未知类型播放处理后的音频</string>
     <string name="output_legacy_unknown_type_off">处理后的音频以媒体类型播放，Android Auto 等功能可将其发送到车载或其他设备（推荐）</string>
     <string name="output_legacy_unknown_type_on">处理后的音频以未知类型播放（同旧版本）。Android Auto 会改用手机扬声器而不是车载播放。仅当更新后声音去了错误位置时才开启</string>
@@ -797,7 +797,7 @@
     <string name="smooth_volume_hud_permission">允许 ViPERFX 显示在其他应用上层，然后返回</string>
     <string name="smooth_volume_hud_summary">按音量键调节时屏幕顶部显示的小读数</string>
     <string name="smooth_volume_hud_summary_no_permission">需要显示在上层的权限。开启以授予。</string>
-    <string name="smooth_volume_info">细步音量。Android 媒体音量只有约十五档、每档相差数 dB，安静聆听时太粗糙。开启后（处理音频时）系统媒体音量保持不动，音量键改调细步控制：每按半 dB，从最响到静音约两百档。长按加速。当细步超出系统音量允许范围时，系统音量升一档，细步补足剩余。关闭或停止处理时系统音量恢复原位。再次开始处理时细步从原值继续，除非系统音量或输出改变过，关闭再开会重新开始。未被处理的应用仍按系统音量播放。通话、铃声和静音播放时按键照常工作。</string>
+    <string name="smooth_volume_info">把音量刻度变细。Android 媒体音量只有约十五档、每档相差数 dB，安静聆听时太粗糙。开启后（处理音频时）系统媒体音量保持不动，音量键改调细步控制：每按半 dB，从最响到静音约两百档。长按加速。当细步超出系统音量允许范围时，系统音量升一档，细步补足剩余。关闭或停止处理时系统音量恢复原位。再次开始处理时细步从原值继续，除非系统音量或输出改变过，关闭再开会重新开始。未被处理的应用仍按系统音量播放。通话、铃声和静音播放时按键照常工作。</string>
     <string name="smooth_volume_keys_enabled">音量键已开启</string>
     <string name="smooth_volume_keys_explain">只有无障碍服务能在系统之前看到音量键，因此平滑音量附带一个专用服务：它不读取任何屏幕内容，只在平滑音量工作时接管按键。Android 允许你自行开启：无障碍设置中的已安装应用或已下载应用下，名为「平滑音量按键」。\n\nAndroid 13 及以上，从商店外安装的应用可能需要先在其应用信息页的菜单里允许受限设置。\n\nShizuku 运行时，本应用可以帮你直接开启。</string>
     <string name="smooth_volume_keys_off">关。点击允许平滑音量使用音量键。</string>
