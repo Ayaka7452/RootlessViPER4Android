@@ -222,13 +222,13 @@
     <string name="onboarding_adb_shizuku_grant_fail_denied_title">权限被拒绝</string>
     <string name="onboarding_adb_shizuku_grant_fail_denied">请授予本应用访问 Shizuku 的权限。若此前拒绝过该权限、弹窗不再显示，请打开 Shizuku 的权限管理器手动授予。</string>
     <string name="onboarding_adb_shizuku_no_dump_perm_title">Shizuku 未授予 ADB 权限</string>
-    <string name="onboarding_adb_shizuku_no_dump_perm">请等待几秒钟，然后再试一次。如果它仍然不能工作，请尝试替代方法。</string>
+    <string name="onboarding_adb_shizuku_no_dump_perm">请等待几秒后再试。若仍然无效，请改用其他方式。</string>
     <string name="onboarding_adb_dump_not_granted_title">尚未授予权限</string>
     <string name="onboarding_adb_dump_not_granted">请先按照说明再试一次，ADB 访问尚未正确设置。</string>
     <string name="onboarding_adb_manual_step1">进入 Android 隐藏的开发者选项并启用 USB 调试。需要连续点击系统设置中的版本号才能解锁这些选项。</string>
     <string name="onboarding_adb_manual_step2">在电脑浏览器中打开 https://app.webadb.com（Chrome 效果最佳），然后用 USB 将设备连接到电脑。</string>
     <string name="onboarding_adb_manual_step3">在 WebADB 中添加并连接 USB 设备。</string>
-    <string name="onboarding_adb_manual_step4">导航到“Interactive Shell”并在 shell 中执行此命令：“pm grant %s android.permission.DUMP”</string>
+    <string name="onboarding_adb_manual_step4">进入「Interactive Shell」并执行以下命令：「pm grant %s android.permission.DUMP」</string>
     <string name="onboarding_adb_manual_step5">在本应用中点击「下一步」继续。</string>
     <string name="onboarding_adb_manual_step5b">（可选）执行以下命令可永久跳过音频捕获权限提示：\'appops set %s PROJECT_MEDIA allow\'</string>
     <string name="onboarding_adb_manual_step5c">"（可选）除上一步外，执行以下命令还可启用自动启动：'appops set %s SYSTEM_ALERT_WINDOW allow'"</string>
@@ -312,7 +312,7 @@
     <string name="audio_format_optimization_header">卷积器模块优化</string>
     <string name="audio_format_optimization_refresh">刷新基准数据</string>
     <string name="audio_format_optimization_benchmark">使用基准数据优化性能</string>
-    <string name="audio_format_optimization_benchmark_summary">提升使用卷积器模块的效果的性能</string>
+    <string name="audio_format_optimization_benchmark_summary">提升卷积器模块的处理性能</string>
     <string name="audio_format_optimization_benchmark_ongoing">正在生成基准数据...</string>
     <string name="profiles_section_header">设备配置文件</string>
     <string name="profiles_summary">按设备配置，自动切换</string>
@@ -441,7 +441,7 @@
     <string name="filelibrary_context_new_preset">新增</string>
     <string name="filelibrary_context_new_preset_long">新增预设</string>
     <string name="filelibrary_unsupported_format_title">不支持的文件类型</string>
-    <string name="filelibrary_unsupported_format">选中的文件没有正确的文件扩展名。</string>
+    <string name="filelibrary_unsupported_format">选中的文件扩展名不正确。</string>
     <string name="filelibrary_corrupted_title">不支持或损坏的文件</string>
     <string name="filelibrary_corrupted">选中的文件没有可用数据或数据已损坏。</string>
     <string name="filelibrary_file_too_new">选中的文件是用此应用的新版本创建的，无法加载，请更新此应用以继续。</string>
@@ -539,16 +539,16 @@
     <string name="app_compat_retry">重试</string>
     <string name="app_compat_exclude">排除</string>
     <string name="app_compat_title">音频处理已暂停，以防止重复音频</string>
-    <string name="app_compat_explanation">以下应用程序不受支持，因为它会导致 ViPERFX 失去对其音频路由的控制：</string>
+    <string name="app_compat_explanation">以下应用会导致 ViPERFX 失去对音频路由的控制，不受支持：</string>
     <string name="app_compat_instruction">检查应用设置中能否关闭硬件加速等可能干扰 ViPERFX 的选项，然后点击「重试」。</string>
-    <string name="app_compat_instruction_exclude">或者，选择“排除”通过从音频处理中排除不兼容的应用程序来绕过此问题。</string>
+    <string name="app_compat_instruction_exclude">或者选择「排除」，把不兼容的应用从音频处理中排除，绕开此问题。</string>
     <string name="app_compat_unknown_pkg_name">未知的包名</string>
     <!-- Root: Library load failure -->
     <string name="load_fail_header">未安装 Magisk 模块</string>
     <string name="load_fail_card_title">加载 libjamesdsp.so 失败</string>
     <string name="load_fail_card">请安装 JamesDSP Magisk 模块并重新启动 Android 设备以使用本应用，重启后可能还需重新安装本应用。</string>
     <string name="load_fail_rootless_card_title">寻找免 Root 的替代方案？</string>
-    <string name="load_fail_rootless_card">这个 ViPERFX 变体旨在与已 root 或修改的设备一起使用。还提供了一些带限制的无 root 替代方案。点击此处了解详情。</string>
+    <string name="load_fail_rootless_card">这个 ViPERFX 变体用于已 root 或已修改的设备。另有功能受限的无 root 版本，点击查看详情。</string>
     <string name="load_fail_arch_card_title">模块已经安装？</string>
     <string name="load_fail_arch_card">已安装 Magisk 模块的情况下，可能在安装时选错了选项。请重新安装并尝试启用华为兼容性（手机非华为也可尝试）。</string>
     <!-- Enhanced processing -->
