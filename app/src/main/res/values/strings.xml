@@ -1,5 +1,5 @@
 <resources>
-    <string name="jamesdsp" translatable="false">JamesDSP</string>
+    <string name="jamesdsp" translatable="false">ViPERFX</string>
     <string name="quick_tile_label" translatable="false">ViPER4Android</string>
 
     <!-- Main menu bar -->
@@ -1107,7 +1107,7 @@
     <string name="load_fail_card_title">Failed to load libjamesdsp.so</string>
     <string name="load_fail_card">Install the RootfulViPER4Android engine module from the releases page with your root manager (Magisk, KernelSU or APatch), then reboot. With KernelSU in late-load mode, start root again after the reboot and give it a minute before opening this app.</string>
     <string name="load_fail_rootless_card_title">Looking for a rootless alternative?</string>
-    <string name="load_fail_rootless_card">This flavor of JamesDSP was designed to be used with a rooted/modified device. A non-root alternative with some limitations is also available. Tap here for details.</string>
+    <string name="load_fail_rootless_card">This flavor of ViPERFX was designed to be used with a rooted/modified device. A non-root alternative with some limitations is also available. Tap here for details.</string>
     <string name="load_fail_arch_card_title">Module already installed?</string>
     <string name="load_fail_header_aidl">Root engine not loaded</string>
     <string name="load_fail_aidl_card_title">This phone uses the newer audio effect system</string>
