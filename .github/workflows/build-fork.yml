@@ -14,50 +14,29 @@ jobs:
           java-version: 17
           distribution: adopt
 
+      # Release keystore: stored base64 in the KS_B64 secret, decoded into a
+      # runner-only path. The file itself never lives in the repository; the
+      # gradle side reads it through the RV4A_RELEASE_* environment variables
+      # (see buildSrc ReleaseSigning.kt).
+      - name: Decode signing keystore
+        env:
+          KS_B64: ${{ secrets.KS_B64 }}
+        run: |
+          if [ -z "$KS_B64" ]; then
+            echo "KS_B64 secret is not set; release build would fall back to the debug key"
+            exit 1
+          fi
+          echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/sign.keystore"
+          echo "RV4A_RELEASE_STORE_FILE=$RUNNER_TEMP/sign.keystore" >> "$GITHUB_ENV"
+          echo "RV4A_RELEASE_STORE_PASSWORD=${{ secrets.KS_STORE_PASS }}" >> "$GITHUB_ENV"
+          echo "RV4A_RELEASE_KEY_ALIAS=${{ secrets.KS_ALIAS }}" >> "$GITHUB_ENV"
+          echo "RV4A_RELEASE_KEY_PASSWORD=${{ secrets.KS_KEY_PASS }}" >> "$GITHUB_ENV"
+
       - name: Build rootless release APK (FOSS, optimized)
         run: ./gradlew assembleRootlessFdroidRelease --no-daemon
 
       - name: Upload rootless APK
         uses: actions/upload-artifact@v4
         with:
-          name: RootlessViPER4Android-release
+          name: ViPERFX-release
           path: app/build/outputs/apk/rootlessFdroid/release/*.apk
-
-      # Root testers need the rootful APK, which is a different package
-      # (com.alienware377.viper4android.rootful) and installs alongside the
-      # rootless build.
-      - name: Build rootful release APK
-        run: ./gradlew assembleRootfulFdroidRelease --no-daemon
-
-      - name: Upload rootful APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: RootfulViPER4Android-release
-          path: app/build/outputs/apk/rootfulFdroid/release/*.apk
-
-      # Voice isolation's speech model and ONNX Runtime ship as a separate
-      # add-on APK, published next to the app, so the app itself stays small.
-      # Signed with the same key as the app, which only loads an add-on that is
-      # (the private release key when one is set up, see buildSrc ReleaseSigning.kt).
-      - name: Build voice isolation add-on APK
-        run: ./gradlew :voiceaddon:assembleRelease --no-daemon
-
-      - name: Upload voice isolation add-on APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: RootlessViPER4Android-voice-isolation-addon
-          path: voiceaddon/build/outputs/apk/release/*.apk
-
-      # The Magisk module carries this fork's engine as a system-wide effect,
-      # so root mode runs our effects rather than the stock JamesDSP set.
-      - name: Install ninja
-        run: sudo apt-get update && sudo apt-get install -y ninja-build zip
-
-      - name: Build Magisk module
-        run: bash magisk/build-module.sh
-
-      - name: Upload Magisk module
-        uses: actions/upload-artifact@v4
-        with:
-          name: RootfulViPER4Android-engine-module
-          path: build/rv4a-engine-module.zip

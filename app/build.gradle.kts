@@ -27,7 +27,7 @@ android {
         versionCode = AndroidConfig.versionCode
         versionName = AndroidConfig.versionName
 
-        manifestPlaceholders["label"] = "RootlessViPER4Android"
+        manifestPlaceholders["label"] = "ViPERFX"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -142,8 +142,8 @@ android {
         create("rootless") {
             dimension = "version"
 
-            manifestPlaceholders["label"] = "RootlessViPER4Android"
-            applicationId = "com.alienware377.viper4android.rootless"
+            manifestPlaceholders["label"] = "ViPERFX"
+            applicationId = "com.ayaka7452.viperfx"
             AndroidConfig.minSdk = 29
             minSdk = AndroidConfig.minSdk
             buildConfigField("boolean", "ROOTLESS", "true")

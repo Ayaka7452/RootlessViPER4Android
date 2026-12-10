@@ -108,7 +108,7 @@
     <string name="geq_nodes">幅度响应</string>
     <string name="bass_enable">动态低音提升</string>
     <string name="bass_max_gain">最大增益</string>
-    <string name="reverb_enable">虚拟场效果</string>
+    <string name="reverb_enable">虚拟空间混响</string>
     <string name="reverb_room_type">场类型</string>
     <string name="reverb_preset_default">默认</string>
     <string name="reverb_preset_small_hall1">小厅一</string>
@@ -123,7 +123,7 @@
     <string name="reverb_preset_plate_low">板式低频</string>
     <string name="reverb_preset_long_reverb1">长混响一</string>
     <string name="reverb_preset_long_reverb2">长混响二</string>
-    <string name="convolver_enable">脉冲反馈</string>
+    <string name="convolver_enable">卷积器</string>
     <string name="convolver_impulse">脉冲响应</string>
     <string name="convolver_advanced_editing">高级波形编辑</string>
     <string name="convolver_convolution_mode">脉冲响应优化</string>
@@ -153,7 +153,7 @@
     <string name="stereowide_level_wide">较宽</string>
     <string name="stereowide_level_very_narrow">极窄</string>
     <string name="stereowide_level_narrow">较窄</string>
-    <string name="crossfeed_enable">交叉反馈</string>
+    <string name="crossfeed_enable">串音补偿</string>
     <string name="crossfeed_preset">预设</string>
     <string name="crossfeed_preset_bs2b_weak">BS2B 弱</string>
     <string name="crossfeed_preset_bs2b_strong">BS2B 强</string>
@@ -166,11 +166,14 @@
     <string name="onboarding_back">上一步</string>
     <string name="onboarding_next">下一步</string>
     <string name="onboarding_finish">完成</string>
-    <string name="onboarding_greeting">欢迎使用 RootlessJamesDSP！</string>
+    <string name="onboarding_greeting">欢迎使用 ViPERFX</string>
     <string name="onboarding_caption">该向导将帮助您设置此应用程序。</string>
     <string name="onboarding_warning">目前，该应用程序尚未完成且不稳定。 请注意，它可能无法按预期在某些设备上运行，因为它使用的 Android API 并非专为第三方使用而设计。</string>
     <string name="onboarding_fix_permissions_title">需要手动操作</string>
-    <string name="onboarding_fix_permissions">您或系统撤销了一项或多项权限。\n为了确保此应用程序正常运行，您需要再次授予这些权限。\n\n请重做设置向导以重新授予这些权限。</string>
+    <string name="onboarding_fix_permissions">"您或系统撤销了一项或多项权限。
+为了确保此应用程序正常运行，您需要再次授予这些权限。
+
+请重做设置向导以重新授予这些权限。"</string>
     <string name="onboarding_limitations_title">局限性</string>
     <string name="onboarding_limitations_unstable">重要提示：请在继续之前仔细阅读相关说明。</string>
     <string name="onboarding_methods_title">选择设置方式</string>
@@ -179,12 +182,22 @@
     <string name="onboarding_methods_unsupported_append">不兼容</string>
     <string name="onboarding_methods_adb_title">ADB</string>
     <!-- Rootless flavor -->
-    <string name="onboarding_methods_rootless_shizuku">\u25CF 推荐\n\u25CF 无需连接电脑\n\u25CF Android 11+</string>
-    <string name="onboarding_methods_rootless_adb">\u25CF 需要拥有动手能力\n\u25CF 需要使用电脑操作\n\u25CF Android 10+</string>
+    <string name="onboarding_methods_rootless_shizuku">"● 推荐
+● 无需连接电脑
+● Android 11+"</string>
+    <string name="onboarding_methods_rootless_adb">"● 需要拥有动手能力
+● 需要使用电脑操作
+● Android 10+"</string>
     <!-- Root flavor -->
-    <string name="onboarding_methods_root_root">\u25CF 推荐\n\u25CF 无需连接电脑\n\u25CF 所有 Android 版本</string>
-    <string name="onboarding_methods_root_shizuku">\u25CF 推荐，如果设备没有 Root\n\u25CF 无需连接电脑\n\u25CF 仅支持 Android 11</string>
-    <string name="onboarding_methods_root_adb">\u25CF 需要拥有动手能力\n\u25CF 需要使用电脑操作\n\u25CF 所有 Android 版本</string>
+    <string name="onboarding_methods_root_root">"● 推荐
+● 无需连接电脑
+● 所有 Android 版本"</string>
+    <string name="onboarding_methods_root_shizuku">"● 推荐，如果设备没有 Root
+● 无需连接电脑
+● 仅支持 Android 11"</string>
+    <string name="onboarding_methods_root_adb">"● 需要拥有动手能力
+● 需要使用电脑操作
+● 所有 Android 版本"</string>
     <string name="onboarding_root_shell_fail_title">没有 Root 权限</string>
     <string name="onboarding_root_shell_fail">无 Root 权限，请使用其它设置方法。</string>
     <string name="onboarding_root_shell_fail_unknown">无法获取 Root 权限，请使用其它设置方法。</string>
@@ -218,7 +231,7 @@
     <string name="onboarding_adb_manual_step4">导航到“Interactive Shell”并在 shell 中执行此命令：“pm grant %s android.permission.DUMP”</string>
     <string name="onboarding_adb_manual_step5">在此应用程序中点击“下一步”以继续。</string>
     <string name="onboarding_adb_manual_step5b">（可选）您可以通过执行以下命令永久跳过音频捕获权限提示：\'appops set %s PROJECT_MEDIA allow\'</string>
-    <string name="onboarding_adb_manual_step5c">（可选）除了上一步之外，您还可以通过执行以下命令来启用自动启动：\'appops set %s SYSTEM_ALERT_WINDOW allow\'</string>
+    <string name="onboarding_adb_manual_step5c">"（可选）除了上一步之外，您还可以通过执行以下命令来启用自动启动：'appops set %s SYSTEM_ALERT_WINDOW allow'"</string>
     <string name="onboarding_adb_manual_step1_button">打开开发者设置</string>
     <string name="onboarding_perm_title">其它权限</string>
     <string name="onboarding_perm_caption">使用此应用程序需要额外的权限。 请查看它们并点击“下一步”以授予它们。</string>
@@ -229,10 +242,11 @@
     <string name="onboarding_perm_cast_title">音频录制权限</string>
     <string name="onboarding_perm_cast_caption">您需要明确授予此应用程序每次启动时录制音频内容的权限。</string>
     <string name="onboarding_perm_missing_title">未授予运行时权限</string>
-    <string name="onboarding_perm_missing">请授予所有请求的运行时权限以继续。\n如果您一再拒绝权限，您需要在系统设置中手动授予这些权限。</string>
+    <string name="onboarding_perm_missing">"请授予所有请求的运行时权限以继续。
+如果您一再拒绝权限，您需要在系统设置中手动授予这些权限。"</string>
     <string name="onboarding_perm_diag">允许发送诊断报告</string>
     <string name="onboarding_perm_diag_caption">提交此应用程序崩溃报告和其他诊断数据，包括有关其他活动应用程序的信息，使我能够更轻松地检测和解决兼容性问题和错误。</string>
-    <string name="onboarding_finish_header">JamesDSP 已设置完毕！</string>
+    <string name="onboarding_finish_header">ViPERFX 已就绪</string>
     <string name="onboarding_finish_caption">如果您遇到任何问题，请访问故障排查选项。</string>
     <string name="limit_session_control_conflict_title">禁用其它音频效果应用</string>
     <string name="limit_session_control_conflict">使用 Android 内置动态处理效果的音频效果应用程序会干扰此应用程序。</string>
@@ -241,11 +255,15 @@
     <string name="limit_hw_accel_title">硬件加速音频播放问题</string>
     <string name="limit_hw_accel">硬件加速音频播放（快轨）有时可能会导致重复音频或在某些情况下杀死 JamesDSP。 请将受影响的音乐播放器添加到排除的应用程序列表中，以防止 JamesDSP 重新路由它。</string>
     <string name="limit_detect_delay_title">音频会话检测延迟</string>
-    <string name="limit_detect_delay"><![CDATA[应用程序打开新媒体会话来播放音频后，您可能会在很短的时间内（大约 \<250 毫秒）听到重复或中断的音频。]]></string>
+    <string name="limit_detect_delay">应用程序打开新媒体会话来播放音频后，您可能会在很短的时间内（大约 &lt;250 毫秒）听到重复或中断的音频。</string>
     <string name="limit_latency_title">音频延迟补偿</string>
     <string name="limit_latency">此应用程序可能会增加音频流的一些延迟。 您可以将电影、视频应用程序添加到排除列表中，以通过不处理它们来防止音视频不同步。</string>
     <string name="limit_tested_devices_title">已测试的设备</string>
-    <string name="limit_tested_devices">设备制造商对 Android 音频子系统所做的更改很容易破坏此应用程序，因为它使用了一些未记录的 API。\n它已在以下设备上进行了测试：\n• Samsung S20+ (Android 12)\n• AOSP 模拟器 (Android 10-13)\n• Google Pixel 6 Pro (Android 13)</string>
+    <string name="limit_tested_devices">"设备制造商对 Android 音频子系统所做的更改很容易破坏此应用程序，因为它使用了一些未记录的 API。
+它已在以下设备上进行了测试：
+• Samsung S20+ (Android 12)
+• AOSP 模拟器 (Android 10-13)
+• Google Pixel 6 Pro (Android 13)"</string>
     <!-- Settings -->
     <string name="title_activity_settings">设置</string>
     <string name="session_exclude_restricted">排除不支持的应用程序</string>
@@ -263,7 +281,8 @@
     <string name="session_loss_ignore">忽略会话控制丢失</string>
     <string name="session_loss_ignore_off">禁用，通常句柄 (推荐)</string>
     <string name="session_loss_ignore_on">不要采取任何行动 (可能导致重复的音频)</string>
-    <string name="session_loss_ignore_warning">当另一个音频效果应用控制音频会话时，启用此设置可能会导致音频重复。\n除非遇到误报会话丢失事件，否则请保持禁用此设置。</string>
+    <string name="session_loss_ignore_warning">"当另一个音频效果应用控制音频会话时，启用此设置可能会导致音频重复。
+除非遇到误报会话丢失事件，否则请保持禁用此设置。"</string>
     <string name="audio_format_header">音频处理</string>
     <string name="audio_format_section_header">首选音频格式</string>
     <string name="audio_format_processing_header">音频处理选项</string>
@@ -275,21 +294,25 @@
     <string name="audio_format_enhanced_processing_off">增强处理已禁用</string>
     <string name="audio_format_enhanced_processing_info_title">什么是增强处理？</string>
     <string name="audio_format_enhanced_processing_info">点击查看文档</string>
-    <string name="audio_format_enhanced_processing_info_content">启用增强处理后，您可以有选择地排除某些应用程序，使其不被 JamesDSP 处理。使用右下角的三点菜单并选择“排除的应用程序”来访问此功能。\n\n当此模式被禁用时，JamesDSP 依靠媒体应用程序在开始播放时发送系统广播。与旧模式相比，这是一个优势，因为每个应用程序都分配有自己的 JamesDSP 效果引擎，从而可以进行更细粒度的控制。否则，在启用旧模式的情况下，所有应用程序将共享一个处理引擎，Android 已弃用该引擎，不应再使用该引擎。\n\n不幸的是，并非所有媒体应用程序都能正确执行此操作，因此在旧模式的情况下无法正常运行。要解决此问题，您可以启用增强处理。JamesDSP 不会依赖系统广播有关新媒体会话的信息，而是会自行主动扫描媒体会话，并为不适配的媒体应用程序提供适当的支持。</string>
+    <string name="audio_format_enhanced_processing_info_content">"启用增强处理后，您可以有选择地排除某些应用程序，使其不被 JamesDSP 处理。使用右下角的三点菜单并选择“排除的应用程序”来访问此功能。
+
+当此模式被禁用时，JamesDSP 依靠媒体应用程序在开始播放时发送系统广播。与旧模式相比，这是一个优势，因为每个应用程序都分配有自己的 JamesDSP 效果引擎，从而可以进行更细粒度的控制。否则，在启用旧模式的情况下，所有应用程序将共享一个处理引擎，Android 已弃用该引擎，不应再使用该引擎。
+
+不幸的是，并非所有媒体应用程序都能正确执行此操作，因此在旧模式的情况下无法正常运行。要解决此问题，您可以启用增强处理。JamesDSP 不会依赖系统广播有关新媒体会话的信息，而是会自行主动扫描媒体会话，并为不适配的媒体应用程序提供适当的支持。"</string>
     <string name="audio_format_media_apps_need_restart">更改此设置后，您需要重新启动所有活动的媒体应用程序才能恢复音频处理。</string>
     <string name="audio_format_summary">首选音频编码，缓冲大小</string>
     <string name="audio_format_summary_root">传统模式，增强处理</string>
-    <string name="audio_format_summary_plugin">脉冲反馈优化</string>
+    <string name="audio_format_summary_plugin">卷积器优化</string>
     <string name="audio_format_encoding">音频编码</string>
     <string name="audio_format_encoding_int16">16 位整数 PCM</string>
     <string name="audio_format_encoding_float">32 位浮点 PCM</string>
     <string name="audio_format_buffer_size">缓冲大小</string>
-    <string name="audio_format_buffer_size_unit">&#xa0;样本</string>
-    <string name="audio_format_buffer_size_warning_low_value">警告：缓冲区大小过低可能会导致音频问题，例如削波！</string>
-    <string name="audio_format_optimization_header">脉冲反馈模块优化</string>
+    <string name="audio_format_buffer_size_unit"> 样本</string>
+    <string name="audio_format_buffer_size_warning_low_value">缓冲区过小可能导致削波等音频问题。</string>
+    <string name="audio_format_optimization_header">卷积器模块优化</string>
     <string name="audio_format_optimization_refresh">刷新基准数据</string>
     <string name="audio_format_optimization_benchmark">使用基准数据优化性能</string>
-    <string name="audio_format_optimization_benchmark_summary">提高使用脉冲反馈模块的效果性能</string>
+    <string name="audio_format_optimization_benchmark_summary">提升使用卷积器模块的效果的性能</string>
     <string name="audio_format_optimization_benchmark_ongoing">正在生成基准数据...</string>
     <string name="profiles_section_header">设备配置文件</string>
     <string name="profiles_summary">按设备配置，自动切换</string>
@@ -298,7 +321,11 @@
     <string name="profiles_enable_summary_off">按设备配置已禁用</string>
     <string name="profiles_info_title">什么是按设备配置？</string>
     <string name="profiles_info">点击查看文档</string>
-    <string name="profiles_info_content">启用此设置后，每个音频设备都会分配一个单独的音频配置。 当输出设备更改时，此应用程序将自动在设备配置文件之间切换。  \n\n连接的每个新设备都以空白配置文件开始。 然后，您可以配置它或从另一个设备配置文件复制设置。\n\n注意：启用此功能时，预设仅应用于活动配置文件。 不活动的配置文件保持不变。</string>
+    <string name="profiles_info_content">"启用此设置后，每个音频设备都会分配一个单独的音频配置。 当输出设备更改时，此应用程序将自动在设备配置文件之间切换。 
+
+连接的每个新设备都以空白配置文件开始。 然后，您可以配置它或从另一个设备配置文件复制设置。
+
+注意：启用此功能时，预设仅应用于活动配置文件。 不活动的配置文件保持不变。"</string>
     <string name="profiles_manage_hint">点击主界面上的“活动设备配置文件”按钮来复制或删除配置文件。</string>
     <string name="app_behavior">应用行为</string>
     <string name="exclude_app_from_recents">从最近使用的应用程序中排除</string>
@@ -342,7 +369,11 @@
     <string name="network_autoeq_conntest_running">测试与服务器的连接…</string>
     <string name="network_autoeq_conntest_done">连接测试成功</string>
     <string name="network_autoeq_conntest_fail">连接测试失败</string>
-    <string name="network_autoeq_conntest_fail_summary">服务器没有正确响应。 请确保 https://github.com/ThePBone/AutoEqApi 上的软件已在服务器上正确设置。\n\n网络错误：%1$s\n\n是否要将此设置恢复为默认值？</string>
+    <string name="network_autoeq_conntest_fail_summary">"服务器没有正确响应。 请确保 https://github.com/ThePBone/AutoEqApi 上的软件已在服务器上正确设置。
+
+网络错误：%1$s
+
+是否要将此设置恢复为默认值？"</string>
     <string name="about_settings">关于</string>
     <string name="about_settings_summary">鸣谢、支持与更新</string>
     <string name="privacy">隐私</string>
@@ -432,7 +463,7 @@
     <!-- JamesDSP engine messages -->
     <string name="message_vdc_corrupt">选择的 VDC 文件已损坏，请重新选择其它文件。</string>
     <string name="message_irs_corrupt">所选脉冲响应已损坏，请另外重选。</string>
-    <string name="message_convolver_advimp_invalid">脉冲反馈：高级波形编辑包含无效值。</string>
+    <string name="message_convolver_advimp_invalid">卷积器：高级波形编辑包含无效值。</string>
     <string name="message_liveprog_compile_fail">Liveprog 执行失败，选定的脚本已损坏，请使用脚本编辑器进行调试。</string>
     <!-- GraphicEQ editor -->
     <string name="title_activity_geq">幅度响应</string>
@@ -452,12 +483,13 @@
     <string name="geq_go_back_to_node_list">返回节点列表</string>
     <string name="geq_next_node">下一个节点</string>
     <string name="geq_previous_node">上一个节点</string>
-    <string name="geq_done_spaced">&#160;&#160;完成&#160;</string>
+    <string name="geq_done_spaced">  完成 </string>
     <string name="geq_done">完成</string>
-    <string name="geq_cancel_spaced">&#160;&#160;舍弃&#160;</string>
+    <string name="geq_cancel_spaced">  舍弃 </string>
     <string name="geq_cancel">舍弃</string>
     <string name="geq_discard_changes_title">舍弃更改并退出吗？</string>
-    <string name="geq_discard_changes">值无效或为空。您的更改无法保存。\n是否要放弃更改并退出？</string>
+    <string name="geq_discard_changes">"值无效或为空。您的更改无法保存。
+是否要放弃更改并退出？"</string>
     <string name="geq_frequeny_range">1Hz 到 24000Hz 之间的值</string>
     <string name="geq_gain_range">-32dB 到 32dB 之间的值</string>
     <string name="geq_gain">增益</string>
@@ -501,14 +533,14 @@
     <string name="blocklist_delete">您想从排除列表中删除此应用程序吗？</string>
     <string name="blocklist_no_exclusions">没有排除的应用程序</string>
     <string name="blocklist_unsupported_apps">不支持的应用程序</string>
-    <string name="blocklist_unsupported_apps_message"><![CDATA[<p>此应用程序不支持阻止第三方录制其音频输出的处理应用程序。 为了防止这些应用程序因其捕获限制而被静音，它们会自动从音频处理中排除，并且不会重新路由。</p><p><u>受影响的应用程序：</u><br/>%s</p>]]></string>
+    <string name="blocklist_unsupported_apps_message">&lt;p>此应用程序不支持阻止第三方录制其音频输出的处理应用程序。 为了防止这些应用程序因其捕获限制而被静音，它们会自动从音频处理中排除，并且不会重新路由。&lt;/p>&lt;p>&lt;u>受影响的应用程序：&lt;/u>&lt;br/>%s&lt;/p></string>
     <!-- Compatibility issue activity -->
     <string name="title_activity_app_compat">兼容性问题</string>
     <string name="app_compat_retry">重试</string>
     <string name="app_compat_exclude">排除</string>
     <string name="app_compat_title">音频处理已暂停，以防止重复音频</string>
-    <string name="app_compat_explanation">以下应用程序不受支持，因为它会导致 RootlessJamesDSP 失去对其音频路由的控制：</string>
-    <string name="app_compat_instruction">请检查应用程序的设置是否可以禁用硬件加速或其他可能干扰 RootlessJamesDSP 的设置，然后点击“重试”。</string>
+    <string name="app_compat_explanation">以下应用程序不受支持，因为它会导致 ViPERFX 失去对其音频路由的控制：</string>
+    <string name="app_compat_instruction">请检查应用程序的设置是否可以禁用硬件加速或其他可能干扰 ViPERFX 的设置，然后点击“重试”。</string>
     <string name="app_compat_instruction_exclude">或者，选择“排除”通过从音频处理中排除不兼容的应用程序来绕过此问题。</string>
     <string name="app_compat_unknown_pkg_name">未知的包名</string>
     <!-- Root: Library load failure -->
@@ -521,7 +553,9 @@
     <string name="load_fail_arch_card">如果您已经安装了 Magisk 模块，您可能在安装过程中选择了错误的设置。请重新安装并尝试启用华为兼容性（即使您的手机不是来自该制造商的）。</string>
     <!-- Enhanced processing -->
     <string name="enhanced_processing_feature_unavailable">功能不可用</string>
-    <string name="enhanced_processing_feature_unavailable_content">此功能仅在设置中启用\"增强处理\"时才可用。 请转到“设置 &gt; 音频处理 &gt; 增强处理”并启用此选项以访问此菜单。\n\n注意：启用传统模式时无法使用“增强处理”。</string>
+    <string name="enhanced_processing_feature_unavailable_content">"此功能仅在设置中启用\"增强处理\"时才可用。 请转到“设置 > 音频处理 > 增强处理”并启用此选项以访问此菜单。
+
+注意：启用传统模式时无法使用“增强处理”。"</string>
     <string name="enhanced_processing_missing_perm">由于缺少权限，增强处理已被禁用。请在设置中重新设置。</string>
     <!-- App list -->
     <string name="app_list_loading">加载应用程序...</string>
@@ -599,6 +633,11 @@
     <string name="device_profile_manage_paste_select">选择要覆盖的配置文件</string>
     <!-- Root version check -->
     <string name="version_mismatch_root">JamesDSP的Magisk模块需要更新</string>
-    <string name="version_mismatch_root_description">已安装的 JamesDSP Magisk 模块版本太旧。\n\n请下载最新的 JamesDSP 模块并在 Magisk 中安装。\n请注意，安装 Magisk 模块时官方的 JamesDSP 应用将会替换此应用。\n\n您想现在访问 Magisk 模块的下载网站吗？</string>
+    <string name="version_mismatch_root_description">"已安装的 JamesDSP Magisk 模块版本太旧。
+
+请下载最新的 JamesDSP 模块并在 Magisk 中安装。
+请注意，安装 Magisk 模块时官方的 JamesDSP 应用将会替换此应用。
+
+您想现在访问 Magisk 模块的下载网站吗？"</string>
     <string name="version_mismatch_root_toast">启动失败。已安装的 JamesDSP Magisk 模块版本过旧，不再被此应用支持。</string>
 </resources>

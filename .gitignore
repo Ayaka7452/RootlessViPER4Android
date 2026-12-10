@@ -90,3 +90,9 @@ tools/host_build_san/
 keystore/release.properties
 keystore/*.jks
 keystore/debug.keystore
+
+# Signing material must never be committed
+keystore/
+*.keystore
+*.jks
+*.pem

@@ -174,6 +174,9 @@ object ContextExtensions {
         "Y29tLmFsaWVud2FyZTM3Ny52aXBlcjRhbmRyb2lkLnJvb3RsZXNzLmRlYnVn",
         "Y29tLmFsaWVud2FyZTM3Ny52aXBlcjRhbmRyb2lkLnJvb3RmdWw=",
         "Y29tLmFsaWVud2FyZTM3Ny52aXBlcjRhbmRyb2lkLnJvb3RmdWwuZGVidWc=",
+        // ViPERFX (Ayaka's rebuild) package identifiers.
+        "Y29tLmF5YWthNzQ1Mi52aXBlcmZ4",
+        "Y29tLmF5YWthNzQ1Mi52aXBlcmZ4LmRlYnVn",
         // The identifiers used up to v2.8.2, kept so an older build still
         // launches. They cost nothing, and dropping them would strand anyone
         // who has not moved across.
@@ -182,7 +185,7 @@ object ContextExtensions {
         "amFtZXMuZHNw", "amFtZXMuZHNwLmRlYnVn", "bWUudGltc2NobmVlYmVyZ2VyLnJvb3RsZXNzamFtZXNkc3AudjRh",
         "amFtZXMuZHNwLnY0YQ==")
     private val APPNAME_REFS = setOf("Um9vdGxlc3NKYW1lc0RTUA==", "SmFtZXNEU1A=",
-        "Um9vdGxlc3NWaVBFUjRBbmRyb2lk", "Um9vdGZ1bFZpUEVSNEFuZHJvaWQ=")
+        "Um9vdGxlc3NWaVBFUjRBbmRyb2lk", "Um9vdGZ1bFZpUEVSNEFuZHJvaWQ=", "VmlQRVJGWA==")
     fun Context.check(): Int {
         val appName = getAppName()
         if(isPlugin()) return 0

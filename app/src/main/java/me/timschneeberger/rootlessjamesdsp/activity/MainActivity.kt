@@ -415,11 +415,6 @@ class MainActivity : BaseActivity() {
         actionBar?.setDisplayShowTitleEnabled(true)
         binding.appBarLayout.statusBarForeground = MaterialShapeDrawable.createWithElevationOverlay(this)
 
-        if(firstBoot) {
-            // Set timer for translation notice (+30m)
-            prefsVar.set(R.string.key_snooze_translation_notice, (System.currentTimeMillis() / 1000L) + 1800L)
-        }
-
         // Load main fragment. On a recreate (theme change, returning from the
         // projection prompt, rotation) the FragmentManager already restored it -
         // replacing again would build every effect card a second time.
@@ -624,7 +619,7 @@ class MainActivity : BaseActivity() {
                     ) {
                         if(it) {
                             startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(
-                                "https://github.com/alienware377/RootlessViPER4Android/releases/latest")))
+                                "https://github.com/Ayaka7452/RootlessViPER4Android/releases/latest")))
                         }
                     }
                 }

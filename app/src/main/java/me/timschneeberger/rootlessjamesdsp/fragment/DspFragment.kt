@@ -1,9 +1,7 @@
 ﻿package me.timschneeberger.rootlessjamesdsp.fragment
 
 import android.animation.LayoutTransition
-import android.content.Intent
 import android.content.SharedPreferences
-import android.net.Uri
 import android.os.Bundle
 import android.os.Looper
 import android.view.LayoutInflater
@@ -25,7 +23,6 @@ import me.timschneeberger.rootlessjamesdsp.utils.extensions.ContextExtensions.sh
 import me.timschneeberger.rootlessjamesdsp.utils.preferences.Preferences
 import org.koin.android.ext.android.inject
 import timber.log.Timber
-import java.util.Locale
 
 class DspFragment : Fragment(), SharedPreferences.OnSharedPreferenceChangeListener {
     private val prefsApp: Preferences.App by inject()
@@ -76,12 +73,6 @@ class DspFragment : Fragment(), SharedPreferences.OnSharedPreferenceChangeListen
     ): View {
         binding = FragmentDspBinding.inflate(layoutInflater, container, false)
 
-        binding.translationNotice.setOnCloseClickListener(::hideTranslationNotice)
-        binding.translationNotice.setOnRootClickListener {
-            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://crowdin.com/project/rootlessjamesdsp")))
-            hideTranslationNotice()
-        }
-
         binding.updateNotice.setOnCloseClickListener {
             updateNoticeOnCloseClick?.invoke()
         }
@@ -89,16 +80,12 @@ class DspFragment : Fragment(), SharedPreferences.OnSharedPreferenceChangeListen
             updateNoticeOnClick?.invoke()
         }
 
-        // Should show notice?
-        binding.translationNotice.isVisible =
-           prefsVar.get<Long>(R.string.key_snooze_translation_notice) < (System.currentTimeMillis() / 1000L) &&
-                    !Locale.getDefault().language.equals("en")
         binding.updateNotice.isVisible = false
 
         val transition = LayoutTransition()
         transition.enableTransitionType(LayoutTransition.CHANGING)
         // Not DISAPPEARING. Setting a card GONE (which V4A mode, the empty
-        // liveprog slots, the effect search and the layout customiser all do)
+        // liveprog slots and the layout customiser all do)
         // parks it in the container's transitioning views for 300ms, and while
         // it sits there removeView deliberately leaves its parent set. The next
         // addView then throws "The specified child already has a parent".
@@ -165,7 +152,6 @@ class DspFragment : Fragment(), SharedPreferences.OnSharedPreferenceChangeListen
         arrayOf(R.string.key_device_profiles_enable).forEach {
             onSharedPreferenceChanged(null, getString(it))
         }
-        setupEffectSearch()
         setupLayoutCustomizer()
 
 
@@ -179,12 +165,6 @@ class DspFragment : Fragment(), SharedPreferences.OnSharedPreferenceChangeListen
                     prefsApp.get<Boolean>(R.string.key_device_profiles_enable)
             }
         }
-    }
-
-    private fun hideTranslationNotice() {
-        binding.translationNotice.isVisible = false
-        // Set timer +1y
-        prefsVar.set<Long>(R.string.key_snooze_translation_notice, (System.currentTimeMillis() / 1000L) + 31536000L)
     }
 
     fun setUpdateCardVisible(visible: Boolean) {
@@ -263,9 +243,6 @@ class DspFragment : Fragment(), SharedPreferences.OnSharedPreferenceChangeListen
     }
 
     companion object {
-        /** Layout key of the ViPER4Android effects heading. */
-        private const val GROUP_V4A = "group_v4a"
-
         /** Pause between rebuilds: one frame for cards on screen, longer for the rest. */
         private const val FRAME_MS = 16L
         private const val RESTART_GAP_MS = 60L
@@ -277,7 +254,7 @@ class DspFragment : Fragment(), SharedPreferences.OnSharedPreferenceChangeListen
 
     private data class CardEntry(val cardId: Int, val titleRes: Int)
 
-    private val searchableCards = listOf(
+    private val effectCards = listOf(
         CardEntry(R.id.card_output_control, R.string.output_control_header),
         CardEntry(R.id.card_compressor, R.string.compander_enable_v2),
         CardEntry(R.id.card_bass, R.string.bass_enable),
@@ -328,44 +305,32 @@ class DspFragment : Fragment(), SharedPreferences.OnSharedPreferenceChangeListen
         CardEntry(R.id.card_reverb, R.string.reverb_enable),
     )
 
-    /** Hides cards whose title doesn't match the query. Empty query restores everything. */
-    private fun applyEffectSearch(query: String) {
-        val q = query.trim().lowercase(Locale.getDefault())
-        val searching = q.isNotEmpty()
-        var matches = 0
-        // A search looks inside folded groups too; clearing it folds them again.
-        val foldedAway = if (searching) emptySet()
-            else layoutManager?.foldedAwayKeys() ?: emptySet()
+    /** Re-applies every visibility rule on the effect list: user-hidden cards,
+     *  folded groups, V4A-only mode's hidden cards, the device profile card
+     *  and empty Liveprog slots. */
+    private fun applyCardVisibility() {
+        val foldedAway = layoutManager?.foldedAwayKeys() ?: emptySet()
 
-        searchableCards.forEach { entry ->
+        effectCards.forEach { entry ->
             val card = binding.root.findViewById<View>(entry.cardId)?.parent as? View
             if (card != null) {
-                val title = getString(entry.titleRes).lowercase(Locale.getDefault())
                 val key = resources.getResourceEntryName(entry.cardId)
                 val userHidden = layoutManager?.isHidden(key) == true
                 val v4aHidden = V4aMode.isOn(requireContext()) &&
                         entry.cardId in V4aMode.hiddenCardIds
-                val visible = !userHidden && !v4aHidden &&
-                        (if (searching) title.contains(q) else key !in foldedAway)
-                card.isVisible = visible
-                if (visible && searching) matches++
+                card.isVisible = !userHidden && !v4aHidden && key !in foldedAway
             }
         }
 
-        // Group headers and non-effect cards only make sense outside of search,
-        // and outside it they follow their own rules, not just !searching:
-        // the device profile card only when device profiles are on and not in
-        // classic layout (which removes it), the section heading not in classic
-        // layout.
+        // The device profile card only shows when device profiles are on and
+        // not in classic layout (which removes it).
         val classic = me.timschneeberger.rootlessjamesdsp.utils.V4aIconColors.isClassicLayout(requireContext())
-        binding.root.findViewById<View>(R.id.v4a_section_header)?.isVisible = !searching && !classic
         binding.root.findViewById<View>(R.id.card_device_profiles)?.let {
-            (it.parent as? View)?.isVisible = !searching && !classic &&
+            (it.parent as? View)?.isVisible = !classic &&
                 prefsApp.get<Boolean>(R.string.key_device_profiles_enable)
         }
-        binding.searchEmpty.isVisible = searching && matches == 0
-        // Nor does the loop above know which Liveprog slots are empty.
-        if (!searching) applyLiveprogSlotVisibility()
+        // The loop above doesn't know which Liveprog slots are empty.
+        applyLiveprogSlotVisibility()
     }
 
     private data class CardSpec(val viewId: Int, val prefName: String, val xmlRes: Int)
@@ -498,8 +463,8 @@ class DspFragment : Fragment(), SharedPreferences.OnSharedPreferenceChangeListen
 
             val ready = deferredCards.filter { spec ->
                 // Cached: this runs on every scroll event, and searching the
-                // view tree for each of ~26 cards each time is real work during
-                // exactly the frames that must stay smooth.
+                // view tree for each of the cards each time is real work
+                // during exactly the frames that must stay smooth.
                 val card = cardViews.getOrPut(spec.viewId) {
                     binding.root.findViewById<View>(spec.viewId)?.parent as? View
                 } ?: return@filter false
@@ -572,18 +537,14 @@ class DspFragment : Fragment(), SharedPreferences.OnSharedPreferenceChangeListen
         // Classic layout drops the "ViPER4Android effects" divider heading and
         // the gap it occupied: the original had one uninterrupted list.
         if (me.timschneeberger.rootlessjamesdsp.utils.V4aIconColors.isClassicLayout(requireContext())) {
-            binding.v4aSectionHeader.isVisible = false
             hideDeviceProfileCard()
         }
-        // The original V4A had one fixed list: no search, no reordering, no
-        // groups. Hide that whole toolbar while the mode is on.
-        binding.searchCard.isVisible = !on
         // V4A had a single fixed list, so user-made group headings go too
         layoutManager?.setHeadersVisible(!on)
         V4aMode.hiddenCardIds.forEach { id ->
             val container = binding.root.findViewById<View>(id)?.parent as? View
-            // Only ever hide here, so the user's own hides and an active
-            // search stay. Turning the mode off recreates the activity.
+            // Only ever hide here, so the user's own hides stay. Turning the
+            // mode off recreates the activity.
             if (on) container?.isVisible = false
         }
         if (on) deferredCards.removeAll { it.viewId in V4aMode.hiddenCardIds }
@@ -685,28 +646,9 @@ class DspFragment : Fragment(), SharedPreferences.OnSharedPreferenceChangeListen
         tx.commitAllowingStateLoss()
     }
 
-    private fun setupEffectSearch() {
-        binding.searchInput.addTextChangedListener(
-            afterTextChanged = { applyEffectSearch(it?.toString() ?: "") }
-        )
-        // iOS-style: search sits just above the content, revealed by pulling down
-        binding.dspScrollview.post {
-            val h = binding.searchCard.height
-            if (h > 0 && binding.searchInput.text.isNullOrEmpty()) {
-                binding.dspScrollview.scrollTo(0, h)
-            }
-        }
-    }
-
-
     private fun setupLayoutCustomizer() {
         val entries = ArrayList<EffectLayoutManager.Item>()
-        entries.add(
-            EffectLayoutManager.Item(
-                GROUP_V4A, R.id.v4a_section_header, R.string.v4a_section_header, isHeader = true
-            )
-        )
-        searchableCards.forEach { card ->
+        effectCards.forEach { card ->
             entries.add(
                 EffectLayoutManager.Item(
                     resources.getResourceEntryName(card.cardId), card.cardId, card.titleRes
@@ -720,59 +662,26 @@ class DspFragment : Fragment(), SharedPreferences.OnSharedPreferenceChangeListen
         // is the top of the bar and power button, which cover the list.
         manager.bottomCover = { if (isAdded) bottomChromeCover() else 0 }
         // A folded group needs its heading on screen to be opened again.
-        // V4A-only mode hides every heading and the classic layout drops the
-        // ViPER4Android one, so their folds are left alone there and the
-        // cards show as if the group were open.
-        manager.canFold = { item ->
-            isAdded && !V4aMode.isOn(requireContext()) && !(item.key == GROUP_V4A &&
-                me.timschneeberger.rootlessjamesdsp.utils.V4aIconColors.isClassicLayout(requireContext()))
+        // V4A-only mode hides every heading, so their folds are left alone
+        // there and the cards show as if the group were open.
+        manager.canFold = { _ ->
+            isAdded && !V4aMode.isOn(requireContext())
         }
         // Opening a group shows every card in it that the user has not hidden,
-        // which includes empty Liveprog slots; the search pass puts the
-        // screen's own rules back (and keeps an active search's results).
+        // which includes empty Liveprog slots; the visibility pass puts the
+        // screen's own rules back.
         manager.onFoldChanged = {
-            if (isAdded) applyEffectSearch(binding.searchInput.text?.toString() ?: "")
+            if (isAdded) applyCardVisibility()
         }
         manager.applyLayout()
 
+        // The edit-layout toolbar (search field, edit and chain-order buttons)
+        // was removed; there is no way to enter edit mode from the UI, but the
+        // manager still restores any previously saved custom layout. Leaving
+        // edit mode re-applies the plain layout, which shows empty Liveprog
+        // slots and V4A-hidden cards; hide them again.
         manager.onEditModeChanged = { editing ->
-            binding.editLayoutButton.setImageResource(
-                if (editing) R.drawable.ic_twotone_check_24dp else R.drawable.ic_twotone_edit_24dp
-            )
-            binding.searchInput.isEnabled = !editing
-            binding.chainOrderButton.isVisible = editing
-            // Leaving the editor re-applies the plain layout, which shows empty
-            // Liveprog slots and V4A-hidden cards; hide them again.
             if (!editing) applyLiveprogSlotVisibility()
-            if (editing) {
-                Snackbar.make(binding.root, R.string.effect_edit_hint, Snackbar.LENGTH_LONG).show()
-            }
-        }
-
-        binding.chainOrderButton.setOnClickListener {
-            ProcessingOrderDialogFragment.newInstance()
-                .show(childFragmentManager, "processing_order")
-        }
-
-        binding.editLayoutButton.setOnLongClickListener {
-            requireContext().showYesNoAlert(
-                R.string.effect_reset_layout,
-                R.string.effect_reset_layout_confirm
-            ) { confirmed ->
-                if (confirmed) {
-                    if (manager.editMode) manager.exitEditMode()
-                    manager.resetLayout()
-                }
-            }
-            true
-        }
-
-        binding.editLayoutButton.setOnClickListener {
-            if (!manager.editMode) {
-                binding.searchInput.setText("")
-                applyEffectSearch("")
-            }
-            manager.toggleEditMode()
         }
     }
 

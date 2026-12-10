@@ -25,7 +25,7 @@
         android:icon="@drawable/ic_baseline_github_24dp">
         <intent
             android:action="android.intent.action.VIEW"
-            android:data="https://github.com/alienware377/RootlessViPER4Android" />
+            android:data="https://github.com/Ayaka7452" />
     </Preference>
 
     <Preference

@@ -47,7 +47,7 @@ import java.net.URL
  */
 object GithubUpdater {
 
-    private const val REPO = "alienware377/RootlessViPER4Android"
+    private const val REPO = "Ayaka7452/RootlessViPER4Android"
     private const val API = "https://api.github.com/repos/$REPO/releases?per_page=15"
     private const val PAGE = "https://github.com/$REPO/releases/latest"
     private const val CHECK_EVERY_MS = 6 * 3600_000L

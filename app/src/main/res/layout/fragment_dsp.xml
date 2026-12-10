@@ -19,82 +19,6 @@
         android:paddingBottom="16dp"
         android:showDividers="middle">
 
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/search_card"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginHorizontal="1dp"
-            app:cardBackgroundColor="?attr/colorSurfaceVariant">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-            <EditText
-                android:id="@+id/search_input"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:background="@null"
-                android:drawableStart="@drawable/ic_twotone_search_24dp"
-                android:drawablePadding="12dp"
-                android:hint="@string/effect_search_hint"
-                android:imeOptions="actionSearch"
-                android:inputType="text"
-                android:maxLines="1"
-                android:paddingHorizontal="16dp"
-                android:paddingVertical="14dp"
-                android:textColorHint="?android:attr/textColorSecondary"
-                android:importantForAutofill="no"
-                android:layout_weight="1" />
-
-            <ImageButton
-                android:id="@+id/chain_order_button"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="@string/chain_order_title"
-                android:src="@drawable/ic_twotone_drag_handle_24dp"
-                android:visibility="gone"
-                app:tint="?attr/colorControlNormal" />
-
-            <ImageButton
-                android:id="@+id/edit_layout_button"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:layout_marginEnd="4dp"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="@string/effect_edit_layout"
-                android:src="@drawable/ic_twotone_edit_24dp"
-                app:tint="?attr/colorControlNormal" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <TextView
-            android:id="@+id/search_empty"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:paddingVertical="32dp"
-            android:text="@string/effect_search_empty"
-            android:textColor="?android:attr/textColorSecondary"
-            android:visibility="gone" />
-
-        <me.timschneeberger.rootlessjamesdsp.view.Card
-            android:id="@+id/translation_notice"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginHorizontal="1dp"
-            android:clickable="true"
-            app:bodyText="@string/translation_notice_summary"
-            app:titleText="@string/translation_notice"
-            app:cardBackground="?attr/colorSecondaryContainer"
-            app:cardMargin="0dp"
-            app:closeButtonVisible="true"
-            app:iconSrc="@drawable/ic_twotone_translate_24dp"
-            app:iconTint="?attr/colorOnSecondaryContainer" />
-
         <me.timschneeberger.rootlessjamesdsp.view.Card
             android:id="@+id/update_notice"
             android:layout_width="match_parent"
@@ -461,40 +385,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content" />
         </com.google.android.material.card.MaterialCardView>
-        <!-- Same shape as the group headings EffectLayoutManager builds: the
-             tags are how it finds the name and the fold chevron, and the
-             blank on the left keeps the name centred. -->
-        <LinearLayout
-            android:id="@+id/v4a_section_header"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingTop="8dp"
-            android:tag="effect_group_header">
-
-            <Space
-                android:layout_width="48dp"
-                android:layout_height="48dp" />
-
-            <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:gravity="center"
-                android:tag="effect_group_header_title"
-                android:text="@string/v4a_section_header"
-                android:textAppearance="?attr/textAppearanceTitleMedium" />
-
-            <ImageButton
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="@string/effect_group_fold"
-                android:src="@drawable/ic_baseline_keyboard_arrow_up_24dp"
-                android:tag="effect_group_header_fold"
-                android:visibility="gone" />
-        </LinearLayout>
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

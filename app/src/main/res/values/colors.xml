@@ -63,4 +63,7 @@
 
     <color name="black">#000000</color>
 
+    <!-- ViPERFX launcher icon background -->
+    <color name="ic_launcher_background">#6542FF</color>
+
 </resources>

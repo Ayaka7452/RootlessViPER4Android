@@ -189,15 +189,15 @@ class EffectLayoutManager(
 
     // ----------------------------------------------------------------- groups
 
-    /** Custom group headers the user created, in the form "key|name;key|name". */
+    /**
+     * Custom group headers the user created, in the form "key|name;key|name".
+     *
+     * Custom groups were removed: the edit-layout toolbar is gone, so there is
+     * no way to create a group, and any groups saved by earlier builds are
+     * ignored so the list always renders as one flat, fully expanded layout.
+     */
     private fun storedGroups(): MutableList<Pair<String, String>> {
-        val raw = prefs.getString(KEY_GROUPS, "") ?: ""
-        val list = ArrayList<Pair<String, String>>()
-        raw.split(";").filter { it.isNotBlank() }.forEach { entry ->
-            val parts = entry.split("|", limit = 2)
-            if (parts.size == 2) list.add(parts[0] to parts[1])
-        }
-        return list
+        return ArrayList()
     }
 
     private fun saveGroups(list: List<Pair<String, String>>) {
