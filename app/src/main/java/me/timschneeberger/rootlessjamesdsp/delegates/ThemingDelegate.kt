@@ -42,17 +42,11 @@ class ThemingDelegateImpl : ThemingDelegate, KoinComponent {
 
     override fun applyAppTheme(activity: Activity) {
         val isAmoled = preferences.get<Boolean>(R.string.key_appearance_pure_black)
-        // V4A mode brings the ViPER look with it; the stored theme choice is
-        // untouched and returns when the mode is switched off.
-        if (me.timschneeberger.rootlessjamesdsp.utils.V4aMode.isOn(activity)) {
-            // Dedicated ViPER4Android classic look: green on dark, like the
-            // original FX Material app. The stored theme choice is untouched.
-            activity.setTheme(R.style.Theme_RootlessJamesDSP_V4AClassic)
-            if (isAmoled) activity.theme.applyStyle(R.style.ThemeOverlay_RootlessJamesDSP_Amoled, true)
-            return
-        }
         val appTheme = AppTheme.valueOf(preferences.get((R.string.key_appearance_app_theme)))
         ThemingDelegate.getThemeResIds(appTheme, isAmoled).forEach { activity.setTheme(it) }
+        // V4A-only mode keeps the theme the user picked: it changes which
+        // effects are shown, not what the app looks like. (It used to force
+        // the dark V4A classic theme here, which turned the whole app black.)
 
         // A custom theme is a seed colour: the palette is generated from it at
         // apply time, so the scheme stays coherent instead of being a pile of
