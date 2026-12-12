@@ -54,7 +54,7 @@
     <string name="binaural_error_unreadable">此文件无法按 SOFA 文件读取。</string>
     <string name="binaural_error_unusable">此测量集无法使用：数据超出正常范围。</string>
     <string name="binaural_even_out">均衡测量集音色</string>
-    <string name="binaural_even_out_summary">去除测量集所有方向共有的音染，例如测量音箱和假人耳道带来的声音变化。除非测量集注明已做均衡，否则建议保持开启。</string>
+    <string name="binaural_even_out_summary">去除测量集所有方向共有的音染，例如测量音箱和耳道模拟器带来的声音变化。除非测量集注明已做均衡，否则建议保持开启。</string>
     <string name="binaural_file">SOFA 文件</string>
     <string name="binaural_head_header">头部</string>
     <string name="binaural_height">高度</string>
@@ -131,10 +131,10 @@
     <string name="clarity_mode_ozone">OZone+</string>
     <string name="clarity_mode_xhifi">XHiFi</string>
     <string name="compander_enable_v2">多频段压缩器</string>
-    <string name="compander_granularity_v2">细节等级</string>
-    <string name="compander_info">多频段压缩器与扩展器。将声音分成多个频段，缩小频段之间的音量差异。向上推动曲线使对应频段增益提高。* 反应速度：跟随音量变化的快慢，越快越能跟上瞬态，过快时低频可能失真。* 细节等级：分析频率的精细程度，越高越精确，耗电越多。* 分析方式：分频所用的算法，保持默认即可。* 曲线：向上拖动（+）增强该频段，向下拖动（-）减弱。</string>
+    <string name="compander_granularity_v2">分析粒度</string>
+    <string name="compander_info">多频段压缩器与扩展器。将声音分成多个频段，缩小频段之间的音量差异。向上推动曲线使对应频段增益提高。* 反应速度：跟随音量变化的快慢，越快越能跟上瞬态，过快时低频可能失真。* 分析粒度：分析频率的精细程度，越高越精确，耗电越多。* 时频变换方法：分频所用的算法，保持默认即可。* 曲线：向上拖动（+）增强该频段，向下拖动（-）减弱。</string>
     <string name="compander_info_title">ℹ️ 这是什么？</string>
-    <string name="compander_tftransforms_v2">分析引擎（高级）</string>
+    <string name="compander_tftransforms_v2">时频变换方法</string>
     <string name="compander_timeconstant_v2">反应速度</string>
     <string name="continue_action">继续</string>
     <string name="convolver_info">应用脉冲响应（IRS/WAV）文件，以录音室级精度模拟音箱、房间或自定义均衡曲线。\n\n高级波形编辑需要六个以分号分隔的数字，不含空格：\n1. 起始电平，低于 IR 最响点的 dB 数。「收缩」会截掉 IR 首次超过该电平之前的安静导入段。\n2. 结束电平，低于最响点的 dB 数。两种收缩模式都会截掉 IR 最后一次超过该电平之后的尾段。\n3. 到 6. IR 声道 1 至 4 的延迟，以当前处理采样率的采样点数表示。每个声道推迟相应采样点开始，此设置在所有模式下有效。\n示例：-60;-90;0;20;0;0 比默认值（-80;-100;0;0;0;0）裁得更多，并把声道 2 延迟 20 个采样点。延迟务必远小于收缩后 IR 的长度。延迟小于 0 或超过 IR 长度时，应用会忽略全部六个数值并使用默认值。</string>
@@ -265,7 +265,7 @@
     <string name="foreign_engine_root_toast">已安装的是另一个 JamesDSP 引擎，本应用新增的效果不会生效。</string>
     <string name="fetcomp_attack">起音</string>
     <string name="fetcomp_enable">FET 压缩器</string>
-    <string name="fetcomp_info">压制阈值以上的峰值，从而提升整体响度。阈值越低，比率越高，压缩越强。</string>
+    <string name="fetcomp_info">压制阈值以上的峰值，之后可以整体提高响度。阈值越低，比率越高，压缩越强。</string>
     <string name="fetcomp_makeup">补偿增益</string>
     <string name="fetcomp_ratio">比率</string>
     <string name="fetcomp_release">释放</string>
@@ -416,9 +416,9 @@
     <string name="global_mode_switch_summary">无需录制权限，对阻止录制的应用也有效。仅均衡器、低音、压缩器和限制器可用。并非所有手机都支持。</string>
     <string name="global_mode_unavailable">此手机不提供全局模式所需的内置音效</string>
     <string name="global_notice_body">仅均衡器、低音、压缩器和限制器可用。点击检查运行状态。</string>
-    <string name="global_notice_title">全局模式已开启</string>
+    <string name="global_notice_title">全局模式已启用</string>
     <string name="global_notification_text">你的均衡器设置正通过 Android 系统生效</string>
-    <string name="global_notification_title">全局模式已开启</string>
+    <string name="global_notification_title">全局模式已启用</string>
     <string name="global_precision">精度</string>
     <string name="global_precision_20">低延迟（约 20 毫秒）</string>
     <string name="global_precision_40">常规（约 40 毫秒延迟）</string>
@@ -663,7 +663,7 @@
     <string name="mbd_model_overdrive">Overdrive 过载</string>
     <string name="mbd_model_rectify">Rectify 整流</string>
     <string name="mbd_model_soft">Soft 软削波</string>
-    <string name="mbd_model_tube">Tube 电子管</string>
+    <string name="mbd_model_tube">电子管</string>
     <string name="mbd_open_panel">打开失真面板</string>
     <string name="mbd_open_panel_summary">频段图示、失真音色与合唱</string>
     <string name="mbd_routing_parallel">叠加在原声上</string>
@@ -802,7 +802,7 @@
     <string name="smooth_volume_hud_summary">按音量键调节时屏幕顶部显示的小读数</string>
     <string name="smooth_volume_hud_summary_no_permission">需要「显示在其他应用上层」权限。点击开启以授予。</string>
     <string name="smooth_volume_info">将音量调节改为细步进。处理音频时，音量键每按一次调整半 dB，从最响到静音约两百档，长按可加速。系统媒体音量保持不动，细步超出范围时系统音量增减一档补足剩余。关闭或停止处理时系统音量恢复原位。未处理的应用仍按系统音量播放，通话和铃声播放时按键照常工作。</string>
-    <string name="smooth_volume_keys_enabled">音量键已开启</string>
+    <string name="smooth_volume_keys_enabled">音量键已启用</string>
     <string name="smooth_volume_keys_explain">音量键由无障碍服务接管，服务不读取任何屏幕内容。请在无障碍设置中的已安装或已下载应用下开启「平滑音量按键」。\n\nAndroid 13 及以上，从商店外安装的应用可能需要先在应用信息页的菜单中允许受限设置。\n\nShizuku 运行时，本应用可以直接开启。</string>
     <string name="smooth_volume_keys_off">已关闭。点击允许平滑音量使用音量键。</string>
     <string name="smooth_volume_keys_on">已启用。媒体播放时音量键调节平滑音量。点击前往无障碍设置管理。</string>
@@ -1021,7 +1021,7 @@
     <string name="voice_isolation_addon_ready">已安装，版本 %1$s。</string>
     <string name="voice_isolation_addon_signature">已安装的附加组件不是用本应用的密钥签名的，因此不会被加载。请卸载后点击此处获取配套版本。</string>
     <string name="voice_isolation_addon_title">附加组件</string>
-    <string name="voice_isolation_addon_too_old">已安装的附加组件（版本 %1$s）对此版本的应用来说过旧。点击获取最新版本。</string>
+    <string name="voice_isolation_addon_too_old">已安装的附加组件（版本 %1$s）版本过旧，与当前应用不兼容。点击下载最新版本。</string>
     <string name="voice_isolation_auto">自动模式</string>
     <string name="voice_isolation_auto_summary">在没有人声的间隙让背景声回升，无人声时不压制音乐和效果。</string>
     <string name="voice_isolation_boost">提升人声</string>
