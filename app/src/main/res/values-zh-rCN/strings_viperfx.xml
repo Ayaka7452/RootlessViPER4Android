@@ -132,7 +132,7 @@
     <string name="clarity_mode_xhifi">XHiFi</string>
     <string name="compander_enable_v2">多频段压缩器</string>
     <string name="compander_granularity_v2">分析粒度</string>
-    <string name="compander_info">多频段压缩器与扩展器。将声音分成多个频段，缩小频段之间的音量差异。向上推动曲线使对应频段增益提高。* 反应速度：跟随音量变化的快慢，越快越能跟上瞬态，过快时低频可能失真。* 分析粒度：分析频率的精细程度，越高越精确，耗电越多。* 时频变换方法：分频所用的算法，保持默认即可。* 曲线：向上拖动（+）增强该频段，向下拖动（-）减弱。</string>
+    <string name="compander_info">多频段压缩器与扩展器。将声音分成多个频段，缩小频段之间的音量差异。向上推动曲线使对应频段增益提高。\n\n* 反应速度：跟随音量变化的快慢，越快越能跟上瞬态，过快时低频可能失真。\n* 分析粒度：分析频率的精细程度，越高越精确，耗电越多。\n* 时频变换方法：分频所用的算法，保持默认即可。小波算法对低频的处理更接近人耳。\n* 曲线：向上拖动（+）增强该频段，向下拖动（-）减弱。</string>
     <string name="compander_info_title">ℹ️ 这是什么？</string>
     <string name="compander_tftransforms_v2">时频变换方法</string>
     <string name="compander_timeconstant_v2">反应速度</string>
