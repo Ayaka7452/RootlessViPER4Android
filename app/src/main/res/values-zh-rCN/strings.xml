@@ -70,7 +70,7 @@
     <string name="compander_granularity_medium">中等</string>
     <string name="compander_granularity_high">高</string>
     <string name="compander_granularity_extreme">极高</string>
-    <string name="compander_tftransforms">时频变换</string>
+    <string name="compander_tftransforms">时频变换方法</string>
     <string name="compander_tftransforms_stft">均匀（短时傅里叶）</string>
     <string name="compander_tftransforms_continuous_wavelet">多分辨率（连续小波，不完全的对偶框架）</string>
     <string name="compander_tftransforms_undersampling">伪多分辨率（欠采样框架）</string>
@@ -140,7 +140,7 @@
     <string name="liveprog_no_script_selected">未选择脚本</string>
     <string name="liveprog_edit_header">编辑选中的脚本</string>
     <string name="liveprog_edit">在内置编辑器中打开活动脚本</string>
-    <string name="tube_enable">模拟建模</string>
+    <string name="tube_enable">电子管模拟</string>
     <string name="tube_drive">前置放大器</string>
     <string name="output_control_header">输出控制</string>
     <string name="output_limiter_threshold">限制器阈值</string>
@@ -183,25 +183,25 @@
     <string name="onboarding_methods_adb_title">ADB</string>
     <!-- Rootless flavor -->
     <string name="onboarding_methods_rootless_shizuku">"● 推荐
-● 无需连接电脑
+● 无需电脑
 ● Android 11+"</string>
-    <string name="onboarding_methods_rootless_adb">"● 需要拥有动手能力
-● 需要使用电脑操作
+    <string name="onboarding_methods_rootless_adb">"● 适合有经验的用户
+● 需要电脑和 USB 数据线
 ● Android 10+"</string>
     <!-- Root flavor -->
     <string name="onboarding_methods_root_root">"● 推荐
-● 无需连接电脑
+● 无需电脑
 ● 所有 Android 版本"</string>
-    <string name="onboarding_methods_root_shizuku">"● 推荐，如果设备没有 Root
-● 无需连接电脑
+    <string name="onboarding_methods_root_shizuku">"● 没有 Root 时推荐
+● 无需电脑
 ● 仅支持 Android 11"</string>
-    <string name="onboarding_methods_root_adb">"● 需要拥有动手能力
-● 需要使用电脑操作
+    <string name="onboarding_methods_root_adb">"● 适合有经验的用户
+● 需要电脑和 USB 数据线
 ● 所有 Android 版本"</string>
     <string name="onboarding_root_shell_fail_title">没有 Root 权限</string>
-    <string name="onboarding_root_shell_fail">无 Root 权限，请使用其它设置方法。</string>
-    <string name="onboarding_root_shell_fail_unknown">无法获取 Root 权限，请使用其它设置方法。</string>
-    <string name="onboarding_root_enhanced_processing_setup_success">增强处理已禁用</string>
+    <string name="onboarding_root_shell_fail">无 Root 权限，请使用其他设置方法。</string>
+    <string name="onboarding_root_shell_fail_unknown">无法获取 Root 权限，请使用其他设置方法。</string>
+    <string name="onboarding_root_enhanced_processing_setup_success">增强处理已配置完成</string>
     <string name="onboarding_adb_shizuku_title">使用 Shizuku</string>
     <string name="onboarding_adb_adb_title">使用 ADB</string>
     <string name="onboarding_adb_caption">本应用需要特殊权限才能读取设备的音频策略。请按以下说明操作。</string>
@@ -641,4 +641,10 @@
 
 是否现在访问 Magisk 模块下载网站？</string>
     <string name="version_mismatch_root_toast">启动失败。已安装的 JamesDSP Magisk 模块版本过旧，不再被本应用支持。</string>
+
+    <!-- 开关状态文字。AndroidX Preference 库自带这两个字符串，所有 SwitchPreference
+         的开关文字都取自这里。库里的中文是「已开启」，与应用内其他状态文案不一致，
+         这里覆盖为统一的「已启用/已关闭」。 -->
+    <string name="v7_preference_on">已启用</string>
+    <string name="v7_preference_off">已关闭</string>
 </resources>
