@@ -170,9 +170,9 @@
     <string name="onboarding_caption">该向导将引导你完成本应用的初始设置。</string>
     <string name="onboarding_warning">本应用尚未完成，功能可能不稳定。在部分设备上可能无法正常运行，因为它使用的 Android API 并非专为第三方应用设计。</string>
     <string name="onboarding_fix_permissions_title">需要手动操作</string>
-    <string name="onboarding_fix_permissions">一项或多项权限已被撤销。 
-需要重新授予这些权限，本应用才能正常运行。 
- 
+    <string name="onboarding_fix_permissions">一项或多项权限已被撤销。
+需要重新授予这些权限，本应用才能正常运行。
+
 请重做设置向导以重新授予权限。</string>
     <string name="onboarding_limitations_title">局限性</string>
     <string name="onboarding_limitations_unstable">重要提示：请在继续之前仔细阅读相关说明。</string>
@@ -242,7 +242,7 @@
     <string name="onboarding_perm_cast_title">音频录制权限</string>
     <string name="onboarding_perm_cast_caption">需要你明确授予本应用每次启动时录制音频的权限。</string>
     <string name="onboarding_perm_missing_title">未授予运行时权限</string>
-    <string name="onboarding_perm_missing">请授予全部请求的运行时权限以继续。 
+    <string name="onboarding_perm_missing">请授予全部请求的运行时权限以继续。
 若此前一再拒绝，需要在系统设置中手动授予。</string>
     <string name="onboarding_perm_diag">允许发送诊断报告</string>
     <string name="onboarding_perm_diag_caption">提交本应用的崩溃报告和诊断数据，包含其他活动应用的信息，便于定位兼容性问题。</string>
@@ -259,10 +259,10 @@
     <string name="limit_latency_title">音频延迟补偿</string>
     <string name="limit_latency">本应用会增加音频流的延迟。可将电影、视频应用加入排除列表，避免音视频不同步。</string>
     <string name="limit_tested_devices_title">已测试的设备</string>
-    <string name="limit_tested_devices">本应用使用了部分未公开的 Android API，设备厂商对音频子系统的改动容易导致它无法工作。 
-已在以下设备上测试： 
-• Samsung S20+ (Android 12) 
-• AOSP 模拟器 (Android 10-13) 
+    <string name="limit_tested_devices">本应用使用了部分未公开的 Android API，设备厂商对音频子系统的改动容易导致它无法工作。
+已在以下设备上测试：
+• Samsung S20+ (Android 12)
+• AOSP 模拟器 (Android 10-13)
 • Google Pixel 6 Pro (Android 13)</string>
     <!-- Settings -->
     <string name="title_activity_settings">设置</string>
@@ -281,7 +281,7 @@
     <string name="session_loss_ignore">忽略会话控制丢失</string>
     <string name="session_loss_ignore_off">禁用，通常句柄 (推荐)</string>
     <string name="session_loss_ignore_on">不执行任何操作（可能导致音频重复）</string>
-    <string name="session_loss_ignore_warning">启用此设置后，当另一个音效应用控制音频会话时，可能出现音频重复。 
+    <string name="session_loss_ignore_warning">启用此设置后，当另一个音效应用控制音频会话时，可能出现音频重复。
 除非遇到误报的会话丢失事件，请保持关闭。</string>
     <string name="audio_format_header">音频处理</string>
     <string name="audio_format_section_header">首选音频格式</string>
@@ -294,10 +294,10 @@
     <string name="audio_format_enhanced_processing_off">增强处理已禁用</string>
     <string name="audio_format_enhanced_processing_info_title">什么是增强处理？</string>
     <string name="audio_format_enhanced_processing_info">点击查看文档</string>
-    <string name="audio_format_enhanced_processing_info_content">启用增强处理后，可选择性地排除某些应用使其不被 ViPERFX 处理。通过右下角的三点菜单进入「排除的应用程序」。 
- 
-关闭此模式时，ViPERFX 依赖媒体应用在开始播放时发送系统广播。这样每个应用都有独立的 ViPERFX 效果引擎，控制粒度更细。旧模式下所有应用共用一个处理引擎，该引擎已被 Android 弃用，不应继续使用。 
- 
+    <string name="audio_format_enhanced_processing_info_content">启用增强处理后，可选择性地排除某些应用使其不被 ViPERFX 处理。通过右下角的三点菜单进入「排除的应用程序」。
+
+关闭此模式时，ViPERFX 依赖媒体应用在开始播放时发送系统广播。这样每个应用都有独立的 ViPERFX 效果引擎，控制粒度更细。旧模式下所有应用共用一个处理引擎，该引擎已被 Android 弃用，不应继续使用。
+
 并非所有媒体应用都能正确发送此广播，旧模式下可能无法正常工作。启用增强处理可解决此问题。ViPERFX 不会依赖系统广播有关新媒体会话的信息，而是会自行主动扫描媒体会话，并为不适配的媒体应用提供支持。</string>
     <string name="audio_format_media_apps_need_restart">更改此设置后，需要重新启动所有活动的媒体应用才能恢复音频处理。</string>
     <string name="audio_format_summary">首选音频编码，缓冲大小</string>
@@ -321,10 +321,10 @@
     <string name="profiles_enable_summary_off">按设备配置已禁用</string>
     <string name="profiles_info_title">什么是按设备配置？</string>
     <string name="profiles_info">点击查看文档</string>
-    <string name="profiles_info_content">启用此设置后，每个音频设备使用各自的配置文件。输出设备切换时，本应用会自动切换到对应的配置文件。 
- 
-每接入一个新设备都会生成空白配置文件，可直接配置或从其他配置文件复制设置。 
- 
+    <string name="profiles_info_content">启用此设置后，每个音频设备使用各自的配置文件。输出设备切换时，本应用会自动切换到对应的配置文件。
+
+每接入一个新设备都会生成空白配置文件，可直接配置或从其他配置文件复制设置。
+
 注意：启用此功能时，预设只作用于当前使用的配置文件，其余配置文件不受影响。</string>
     <string name="profiles_manage_hint">点击主界面上的“活动设备配置文件”按钮来复制或删除配置文件。</string>
     <string name="app_behavior">应用行为</string>
@@ -369,10 +369,10 @@
     <string name="network_autoeq_conntest_running">测试与服务器的连接…</string>
     <string name="network_autoeq_conntest_done">连接测试成功</string>
     <string name="network_autoeq_conntest_fail">连接测试失败</string>
-    <string name="network_autoeq_conntest_fail_summary">服务器没有正确响应。请确认 https://github.com/ThePBone/AutoEqApi 上的程序已在服务器上正确部署。 
- 
-网络错误：%1$s 
- 
+    <string name="network_autoeq_conntest_fail_summary">服务器没有正确响应。请确认 https://github.com/ThePBone/AutoEqApi 上的程序已在服务器上正确部署。
+
+网络错误：%1$s
+
 是否将此设置恢复为默认值？</string>
     <string name="about_settings">关于</string>
     <string name="about_settings_summary">鸣谢、支持与更新</string>
@@ -488,7 +488,7 @@
     <string name="geq_cancel_spaced">  舍弃 </string>
     <string name="geq_cancel">舍弃</string>
     <string name="geq_discard_changes_title">舍弃更改并退出吗？</string>
-    <string name="geq_discard_changes">数值无效或为空，改动无法保存。 
+    <string name="geq_discard_changes">数值无效或为空，改动无法保存。
 是否放弃改动并退出？</string>
     <string name="geq_frequeny_range">1Hz 到 24000Hz 之间的值</string>
     <string name="geq_gain_range">-32dB 到 32dB 之间的值</string>
@@ -553,9 +553,9 @@
     <string name="load_fail_arch_card">已安装 Magisk 模块的情况下，可能在安装时选错了选项。请重新安装并尝试启用华为兼容性（手机非华为也可尝试）。</string>
     <!-- Enhanced processing -->
     <string name="enhanced_processing_feature_unavailable">功能不可用</string>
-    <string name="enhanced_processing_feature_unavailable_content">此功能需先在设置中启用「增强处理」。 
-前往「设置 > 音频处理 > 增强处理」启用后可访问本菜单。 
- 
+    <string name="enhanced_processing_feature_unavailable_content">此功能需先在设置中启用「增强处理」。
+前往「设置 → 音频处理 → 增强处理」启用后可访问本菜单。
+
 传统模式下无法使用「增强处理」。</string>
     <string name="enhanced_processing_missing_perm">由于缺少权限，增强处理已被禁用。请在设置中重新设置。</string>
     <!-- App list -->
