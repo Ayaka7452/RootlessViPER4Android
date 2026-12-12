@@ -284,12 +284,7 @@
     <string name="bassex_mix_summary">How much of the effect is blended into the music</string>
     <string name="compander_enable_v2">Auto-loudness (multiband compressor)</string>
     <string name="compander_info_title">ℹ️ What is this?</string>
-    <string name="compander_info">This is a multiband compressor/expander: it splits the sound into frequency bands and evens out volume differences: quiet parts come up, loud peaks get tamed. Push the graph up to make a frequency range consistently louder and fuller.
-
-* Reaction speed: how fast it responds to volume changes. Faster = punchier but can distort deep bass.
-* Detail level: how finely it analyzes frequencies. Higher = more precise, uses more battery.
-* Analysis engine: the math used to split frequencies. The default is fine. Wavelets treat bass in a more natural, ear-like way.
-* Graph: drag bands up (+) to boost leveling loudness in that range, down (-) to reduce.</string>
+    <string name="compander_info">This is a multiband compressor/expander: it splits the sound into frequency bands and evens out volume differences: quiet parts come up, loud peaks get tamed. Push the graph up to make a frequency range consistently louder and fuller.\n\n* Reaction speed: how fast it responds to volume changes. Faster = punchier but can distort deep bass.\n* Detail level: how finely it analyzes frequencies. Higher = more precise, uses more battery.\n* Analysis engine: the math used to split frequencies. The default is fine. Wavelets treat bass in a more natural, ear-like way.\n* Graph: drag bands up (+) to boost leveling loudness in that range, down (-) to reduce.</string>
     <string name="compander_timeconstant_v2">Reaction speed</string>
     <string name="compander_granularity_v2">Detail level</string>
     <string name="compander_tftransforms_v2">Analysis engine (advanced)</string>
