@@ -1763,4 +1763,11 @@ Please press \'Continue\' below to re-do the setup wizard.</string>
     <string name="update_auto_check">Check for updates</string>
     <string name="update_auto_check_on">Looks for a new release on GitHub when the app opens, at most every six hours</string>
     <string name="update_auto_check_off">Only when you check from About</string>
+
+    <!-- Switch state labels. These come from the AndroidX Preference library,
+         which every SwitchPreference reads its "on"/"off" text from. They are
+         redefined here so the app can localise them and keep the wording
+         consistent with the in-app state texts. -->
+    <string name="v7_preference_on">ON</string>
+    <string name="v7_preference_off">OFF</string>
 </resources>
