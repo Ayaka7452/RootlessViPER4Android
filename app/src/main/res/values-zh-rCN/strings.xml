@@ -64,7 +64,7 @@
     <string name="power_button_alt">切换音频处理</string>
     <string name="compander_enable">动态范围压扩器</string>
     <string name="compander_timeconstant">时间常数</string>
-    <string name="compander_granularity">粒度</string>
+    <string name="compander_granularity">分析粒度</string>
     <string name="compander_granularity_very_low">极低</string>
     <string name="compander_granularity_low">低</string>
     <string name="compander_granularity_medium">中等</string>
@@ -109,7 +109,7 @@
     <string name="bass_enable">动态低音提升</string>
     <string name="bass_max_gain">最大增益</string>
     <string name="reverb_enable">虚拟空间混响</string>
-    <string name="reverb_room_type">场类型</string>
+    <string name="reverb_room_type">房间类型</string>
     <string name="reverb_preset_default">默认</string>
     <string name="reverb_preset_small_hall1">小厅一</string>
     <string name="reverb_preset_small_hall2">小厅二</string>
@@ -140,12 +140,12 @@
     <string name="liveprog_no_script_selected">未选择脚本</string>
     <string name="liveprog_edit_header">编辑选中的脚本</string>
     <string name="liveprog_edit">在内置编辑器中打开活动脚本</string>
-    <string name="tube_enable">数仿模拟</string>
+    <string name="tube_enable">模拟建模</string>
     <string name="tube_drive">前置放大器</string>
     <string name="output_control_header">输出控制</string>
     <string name="output_limiter_threshold">限制器阈值</string>
     <string name="output_limiter_release">限制器释放时间</string>
-    <string name="output_control_postgain">后增益</string>
+    <string name="output_control_postgain">后置增益</string>
     <string name="stereowide_enable">声场宽度</string>
     <string name="stereowide_level">宽度</string>
     <string name="stereowide_level_none">常规</string>
@@ -400,7 +400,7 @@
     <string name="appearance_theme_mode">深色模式</string>
     <string name="appearance_theme_mode_default">跟随系统主题</string>
     <string name="appearance_theme_mode_light">关闭</string>
-    <string name="appearance_theme_mode_dark">打开</string>
+    <string name="appearance_theme_mode_dark">开启</string>
     <string name="appearance_pure_black_mode">纯黑夜间模式</string>
     <string name="appearance_app_theme">应用主题</string>
     <string name="appearance_navigation_title">底部导航栏</string>
