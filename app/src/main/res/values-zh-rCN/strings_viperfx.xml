@@ -20,8 +20,8 @@
     <string name="audio_format_delay_title">实测延迟</string>
     <string name="audio_format_delay_total">至少 %1$d 毫秒（采集 %2$d 毫秒，输出 %3$d 毫秒）。采集之前的部分不计入，请以此对比开与关。输出缓冲 %4$d 帧，丢帧 %5$d 次</string>
     <string name="audio_format_low_latency">低延迟输出</string>
-    <string name="audio_format_low_latency_off">关。声音以大块缓冲处理，最稳妥</string>
-    <string name="audio_format_low_latency_on">开。声音以小块缓冲处理以降低延迟。如有爆音，请关闭它或调大缓冲区</string>
+    <string name="audio_format_low_latency_off">已关闭。声音以大块缓冲处理，最稳妥</string>
+    <string name="audio_format_low_latency_on">已启用。声音以小块缓冲处理以降低延迟。如有爆音，请关闭它或调大缓冲区</string>
     <string name="balance_balance">声道平衡</string>
     <string name="balance_balance_summary">底部为左声道，顶部为右声道，居中为保持原样。</string>
     <string name="balance_enable">声道平衡</string>
@@ -71,7 +71,7 @@
     <string name="binaural_status_file">%1$s\n本测量集许可：%2$s</string>
     <string name="binaural_status_file_no_licence">%1$s\n本测量集未注明许可。</string>
     <string name="binaural_status_no_file">在上方选择一个 SOFA 文件，或改用内置的假人头模型。</string>
-    <string name="binaural_status_off">开启此卡片以加载头部测量数据。</string>
+    <string name="binaural_status_off">开启此功能以加载头部测量数据。</string>
     <string name="binaural_status_rate_failed">暂时关闭：无法为当前播放采样率 %1$s kHz 准备此测量集。采样率变化时会自动重试。</string>
     <string name="binaural_status_rate_too_high">暂时关闭：音频当前以 %1$s kHz 播放，而此测量集最高只支持 %2$s kHz。采样率降回 %2$s kHz 或更低时会自动恢复。</string>
     <string name="binaural_status_title">当前使用的头部模型</string>
@@ -114,8 +114,8 @@
     <string name="capture_shizuku_state_ready">Shizuku 正在运行，已就绪</string>
     <string name="capture_shizuku_state_root">Shizuku 正以 root 运行，此方式暂不支持。请改用无线调试或电脑启动 Shizuku</string>
     <string name="capture_shizuku_state_shizuku_old">Shizuku 版本过旧，请更新</string>
-    <string name="capture_shizuku_summary_off">关。应用使用屏幕采集权限。阻止录制的应用（如 Spotify）无法以此方式处理。</string>
-    <string name="capture_shizuku_summary_on">开。Shizuku 将媒体应用的声音直接交给本应用：无屏幕采集弹窗，阻止录制的应用（如 Spotify）也能处理。需要 Shizuku 运行中。</string>
+    <string name="capture_shizuku_summary_off">已关闭。应用使用屏幕采集权限。阻止录制的应用（如 Spotify）无法以此方式处理。</string>
+    <string name="capture_shizuku_summary_on">已启用。Shizuku 将媒体应用的声音直接交给本应用：无屏幕采集弹窗，阻止录制的应用（如 Spotify）也能处理。需要 Shizuku 运行中。</string>
     <string name="capture_shizuku_summary_unsupported">需要 Android 13 或更高版本</string>
     <string name="card_collapse">收起此效果的设置</string>
     <string name="card_expand">展开此效果的设置</string>
@@ -213,7 +213,7 @@
     <string name="echo_filter_bp_short">带通</string>
     <string name="echo_filter_hp_short">高通</string>
     <string name="echo_filter_lp_short">低通</string>
-    <string name="echo_filter_off">关</string>
+    <string name="echo_filter_off">关闭</string>
     <string name="echo_info">产生带反馈的重复回声，反馈回路中的滤波器使每次重复的高频逐渐衰减。可选磁带式调制、扩散和饱和。「乒乓」模式使回声在左右声道间交替。</string>
     <string name="echo_keep_pitch">保持音高</string>
     <string name="echo_model_mono">单声道</string>
@@ -628,7 +628,7 @@
     <string name="maxr_oversample">过采样</string>
     <string name="maxr_oversample_2x">2x</string>
     <string name="maxr_oversample_4x">4x</string>
-    <string name="maxr_oversample_off">关</string>
+    <string name="maxr_oversample_off">关闭</string>
     <string name="maxr_release">释放</string>
     <string name="maxr_release_summary">峰值之后电平回落的速度。短释放时间会使电平起伏明显，长释放时间则更平缓但高频损失较多。</string>
     <string name="maxr_stereo_link">立体声联动</string>
@@ -804,8 +804,8 @@
     <string name="smooth_volume_info">将音量调节改为细步进。处理音频时，音量键每按一次调整半 dB，从最响到静音约两百档，长按可加速。系统媒体音量保持不动，细步超出范围时系统音量增减一档补足剩余。关闭或停止处理时系统音量恢复原位。未处理的应用仍按系统音量播放，通话和铃声播放时按键照常工作。</string>
     <string name="smooth_volume_keys_enabled">音量键已开启</string>
     <string name="smooth_volume_keys_explain">音量键由无障碍服务接管，服务不读取任何屏幕内容。请在无障碍设置中的已安装或已下载应用下开启「平滑音量按键」。\n\nAndroid 13 及以上，从商店外安装的应用可能需要先在应用信息页的菜单中允许受限设置。\n\nShizuku 运行时，本应用可以直接开启。</string>
-    <string name="smooth_volume_keys_off">关。点击允许平滑音量使用音量键。</string>
-    <string name="smooth_volume_keys_on">开。媒体播放时音量键调节平滑音量。点击前往无障碍设置管理。</string>
+    <string name="smooth_volume_keys_off">已关闭。点击允许平滑音量使用音量键。</string>
+    <string name="smooth_volume_keys_on">已启用。媒体播放时音量键调节平滑音量。点击前往无障碍设置管理。</string>
     <string name="smooth_volume_keys_open_settings">打开设置</string>
     <string name="smooth_volume_keys_title">音量键</string>
     <string name="smooth_volume_level">电平</string>
@@ -813,7 +813,7 @@
     <string name="smooth_volume_service_name">平滑音量按键</string>
     <string name="smooth_volume_status_fixed">此输出为固定音量，无需细调</string>
     <string name="smooth_volume_status_holding">%1$s，约等于媒体音量 %2$d/%3$d 档。系统媒体音量保持于 %4$d，停止后恢复为 %5$d。</string>
-    <string name="smooth_volume_status_mode">V4A 专有模式和全局模式下不可用</string>
+    <string name="smooth_volume_status_mode">仅 V4A 模式和全局模式下不可用</string>
     <string name="smooth_volume_status_off">关闭</string>
     <string name="smooth_volume_status_powered_off">等待处理开启</string>
     <string name="smooth_volume_status_title">当前</string>
@@ -885,7 +885,7 @@
     <string name="theme_builder_hue">色相</string>
     <string name="theme_builder_manual">逐项设置每种颜色</string>
     <string name="theme_builder_manual_note">强调色应用于整个应用。应用主题时 Android 会协调表面和背景色调。</string>
-    <string name="theme_builder_manual_summary">关：所有颜色由一个基色派生。开：点击色块自行挑选。未设置的颜色仍保持派生。</string>
+    <string name="theme_builder_manual_summary">已关闭：所有颜色由一个基色派生。已启用：点击色块自行挑选。未设置的颜色仍保持派生。</string>
     <string name="theme_builder_name">主题名称</string>
     <string name="theme_builder_name_required">请先给主题起个名字</string>
     <string name="theme_builder_none">还没有保存的主题</string>
@@ -964,8 +964,8 @@
     <string name="v4a_limit_release">限制释放</string>
     <string name="v4a_limit_threshold">限制阈值</string>
     <string name="v4a_master_limiter">主限制器</string>
-    <string name="v4a_mode_summary">仅显示原始 V4A 效果并使用 V4A 命名。其余效果全部关闭且不占用资源。</string>
-    <string name="v4a_mode_title">仅 ViPERFX 模式</string>
+    <string name="v4a_mode_summary">仅显示 V4A 的音效，额外音效将关闭。</string>
+    <string name="v4a_mode_title">仅 V4A 模式</string>
     <string name="v4a_output_gain">输出增益</string>
     <string name="v4a_section_header">〰 ViPERFX 效果 〰</string>
     <string name="v4a_tube_title">电子管模拟器（6N1J）</string>
@@ -1048,7 +1048,7 @@
     <string name="voice_isolation_preset_podcast">播客</string>
     <string name="voice_isolation_reduction">压低背景</string>
     <string name="voice_isolation_reduction_summary">非人声内容的压低程度。100%% 时只剩人声。</string>
-    <string name="voice_isolation_status_card_off">开启此卡片以加载语音模型。</string>
+    <string name="voice_isolation_status_card_off">开启此功能以加载语音模型。</string>
     <string name="voice_isolation_status_failed">%1$s 音频将继续播放，无此效果。关闭再开启此卡片可重试。</string>
     <string name="voice_isolation_status_failed_addon">%1$s 音频将继续播放，无此效果。安装或更新附加组件后卡片会自动重试。</string>
     <string name="voice_isolation_status_failed_final">%1$s 音频将继续播放，无此效果。</string>
