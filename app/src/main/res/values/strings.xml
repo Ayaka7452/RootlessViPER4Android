@@ -1,6 +1,5 @@
 <resources>
     <string name="jamesdsp" translatable="false">ViPERFX</string>
-    <string name="quick_tile_label" translatable="false">ViPER4Android</string>
 
     <!-- Main menu bar -->
     <string name="action_settings">Settings</string>
