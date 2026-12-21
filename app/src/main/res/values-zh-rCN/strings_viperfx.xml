@@ -757,7 +757,6 @@
     <string name="profile_power_outputs_menu">按输出处理...</string>
     <string name="profile_power_outputs_none">尚无已知输出。开启设备配置文件后，每个输出首次播放音频时添加。</string>
     <string name="profile_power_outputs_summary">选择哪些输出运行处理。未勾选的输出会关闭处理。</string>
-    <string name="quick_tile_label">ViPERFX</string>
     <string name="record_failed_start">无法开始录制。</string>
     <string name="record_failed_write">无法写入文件，录制已停止。</string>
     <string name="record_needs_processing">开启音频处理才能录制。</string>
