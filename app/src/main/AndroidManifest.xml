@@ -327,19 +327,6 @@
                 android:value="ongoing|silent" />
         </service>
 
-        <service
-            android:name=".service.QuickTileService"
-            android:label="@string/quick_tile_label"
-            android:icon="@drawable/ic_rv4a_tile"
-            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.service.quicksettings.action.QS_TILE" />
-            </intent-filter>
-            <meta-data android:name="android.service.quicksettings.TOGGLEABLE_TILE"
-                android:value="true" />
-        </service>
-
         <!-- Smooth volume: the volume keys while it is working, and its tile. -->
         <service
             android:name=".smoothvolume.VolumeKeyService"
